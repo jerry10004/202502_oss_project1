@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 개발자 소개 | Java + C++</title>
+  <meta name="description" content="Java + C++ 기반 백엔드 & AI 개발자 소개 샘플 페이지" />
+  <meta property="og:title" content="AI 개발자 소개 | Java + C++" />
+  <meta property="og:description" content="Java + C++ 기반 백엔드 & AI 개발자 소개 샘플 페이지" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    /* ====== CSS Variables / Theme ====== */
+    :root{
+      --bg:#0b0d10;         /* page background */
+      --panel:#12151a;      /* card background */
+      --text:#e6e8ee;       /* primary text */
+      --muted:#a7adbb;      /* secondary text */
+      --brand:#7c5cff;      /* accent 1 */
+      --brand2:#3dd6ed;     /* accent 2 */
+      --border:#232834;     /* border color */
+      --maxw:1200px;        /* container width */
+      --radius:16px;        /* card radius */
+      --shadow:0 14px 40px rgba(0,0,0,.25); /* card shadow */
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f7f8fb; --panel:#ffffff; --text:#0b0d10; --muted:#6b7280; --border:#e5e7eb; }
+    }
+
+    /* ====== Reset / Base ====== */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, "Apple SD Gothic Neo", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 90% -10%, rgba(124,92,255,.18), transparent 60%),
+        radial-gradient(900px 500px at -10% 10%, rgba(61,214,237,.18), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{width:100%; max-width:var(--maxw); margin:0 auto; padding:0 18px}
+
+    .chip{display:inline-block; padding:.3rem .6rem; border:1px solid var(--border); border-radius:999px; color:var(--muted); font-size:.85rem; background:rgba(124,92,255,.06)}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:.8rem 1rem; border-radius:12px; border:1px solid var(--border); background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.06)); color:var(--text); transition:.25s}
+    .btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+    .btn.primary{background: linear-gradient(135deg, var(--brand), var(--brand2)); border:none; color:#0b0d10; font-weight:700}
+    .grid{display:grid; gap:18px}
+    .card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:18px}
+    .muted{color:var(--muted)}
+    .title{font-size:clamp(1.4rem, 2.4vw, 2.2rem); line-height:1.25; margin:0}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:.95rem}
+    .tag{font-size:.78rem; padding:.25rem .6rem; border-radius:999px; border:1px solid var(--border); color:var(--muted)}
+
+    /* ====== Header / Nav ====== */
+    header{position:sticky; top:0; backdrop-filter:saturate(130%) blur(8px); background:color-mix(in oklab, var(--bg), transparent 30%); border-bottom:1px solid var(--border); z-index:50}
+    .nav{display:flex; align-items:center; justify-content:space-between; height:64px}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800}
+    .brand .dot{width:10px; height:10px; border-radius:50%; background: linear-gradient(135deg, var(--brand), var(--brand2))}
+    .navmenu{display:none; gap:16px; align-items:center}
+    .navmenu a{color:var(--muted)}
+    .hamburger{display:inline-flex; flex-direction:column; gap:4px; background:none; border:0; cursor:pointer}
+    .hamburger span{width:22px; height:2px; background:var(--text)}
+    #menu-panel{position:absolute; inset:64px 0 auto 0; background:var(--panel); border-bottom:1px solid var(--border); display:none}
+    #menu-panel.open{display:block}
+    #menu-panel .container{display:grid; gap:8px; padding:14px 18px}
+    @media (min-width:900px){ .navmenu{display:flex} .hamburger{display:none} #menu-panel{display:none!important} }
+
+    /* ====== Hero ====== */
+    .section{padding:52px 0}
+    .hero{display:grid; gap:24px; align-items:center}
+    .hero .bio{display:grid; gap:12px}
+    .avatar{
+      width:140px; height:140px; border-radius:20px; overflow:hidden; border:1px solid var(--border);
+      background:
+        radial-gradient(120px 60px at 20% 20%, rgba(124,92,255,.35), transparent 70%),
+        radial-gradient(120px 60px at 80% 80%, rgba(61,214,237,.35), transparent 70%),
+        linear-gradient(180deg, #0f1116, #0b0d10);
+      display:grid; place-items:center; color:#fff; font-weight:900; font-size:28px; letter-spacing:.5px;
+    }
+    .hero-actions{display:flex; gap:10px; flex-wrap:wrap}
+    @media (min-width:900px){ .hero{grid-template-columns: 1fr 340px} .avatar{margin-left:auto} }
+
+    /* ====== About / Skills ====== */
+    .about-grid{grid-template-columns:1fr}
+    @media (min-width:800px){ .about-grid{grid-template-columns:1.2fr .8fr} }
+    .list{margin:0; padding-left:18px}
+
+    /* ====== Projects ====== */
+    .projects{grid-template-columns:1fr}
+    @media (min-width:700px){ .projects{grid-template-columns:repeat(2,1fr)} }
+    @media (min-width:1050px){ .projects{grid-template-columns:repeat(3,1fr)} }
+    .project-card{display:grid; gap:12px}
+    .thumb{aspect-ratio:16/9; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#0f1116}
+    .thumb img{width:100%; height:100%; object-fit:cover}
+    .project-meta{display:flex; gap:8px; flex-wrap:wrap}
+    .project-actions{display:flex; gap:8px; flex-wrap:wrap}
+
+    /* ====== Gallery (Images demo) ====== */
+    .gallery{grid-template-columns:1fr 1fr}
+    @media (min-width:800px){ .gallery{grid-template-columns:repeat(4,1fr)} }
+    .gallery img{border-radius:12px; border:1px solid var(--border)}
+
+    /* ====== Footer ====== */
+    footer{padding:32px 0; color:var(--muted); border-top:1px solid var(--border)}
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="홈으로">
+        <span class="dot"></span>
+        <span>AI Developer</span>
+      </a>
+      <nav class="navmenu" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#skills">기술</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#gallery">이미지</a>
+        <a href="#contact" class="chip">연락</a>
+      </nav>
+      <button class="hamburger" aria-label="모바일 메뉴 토글" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="menu-panel">
+      <div class="container">
+        <a href="#about" onclick="toggleMenu(false)">소개</a>
+        <a href="#skills" onclick="toggleMenu(false)">기술</a>
+        <a href="#projects" onclick="toggleMenu(false)">프로젝트</a>
+        <a href="#gallery" onclick="toggleMenu(false)">이미지</a>
+        <a href="#contact" class="chip" onclick="toggleMenu(false)">연락</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="section">
+    <div class="container hero">
+      <div class="bio">
+        <span class="chip mono">Java + C++ · Backend & AI</span>
+        <h1 class="title">서비스는 견고하게, 모델은 똑똑하게.</h1>
+        <p class="muted">Java(Spring)와 C++ 기반의 백엔드/시스템 프로그래밍을 바탕으로, 머신러닝/딥러닝을 실제 제품에 녹여내는 AI 개발자입니다. 안정적인 API와 데이터 파이프라인, 예측/추천/이상탐지 모델 서빙에 관심이 있습니다.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#contact">프로젝트 문의</a>
+          <a class="btn" href="#projects">포트폴리오 보기</a>
+          <a class="btn" href="https://github.com/yourname" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+      <figure class="avatar" aria-label="프로필 이미지">
+        <!-- 초기엔 이니셜 박스, 이미지를 쓰려면 아래 img 주석 해제-->
+        <!-- <img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?q=80&w=1200&auto=format&fit=crop" alt="개발자 프로필" /> -->
+        DEV
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== About / Skills ===== -->
+  <section id="about" class="section">
+    <div class="container grid about-grid">
+      <article class="card">
+        <h2 class="title" style="font-size:1.4rem">소개</h2>
+        <p class="muted">관측성(Observability)과 자동화를 바탕으로 신뢰할 수 있는 소프트웨어를 만듭니다. 운영 로그/시계열 데이터에서 가치를 찾고, Java와 C++의 성능/안정성을 장점으로 활용해 모델을 서비스에 안전하게 녹입니다.</p>
+        <div class="grid" style="grid-template-columns:repeat(2,1fr); gap:12px">
+          <div class="card" style="padding:12px">
+            <div class="muted">도메인 관심</div>
+            <ul class="list">
+              <li>스마트팩토리 · 시계열 예지보전</li>
+              <li>추천/랭킹 · A/B 실험</li>
+              <li>문서검색 RAG · 지식엔진</li>
+            </ul>
+          </div>
+          <div class="card" style="padding:12px">
+            <div class="muted">업무 방식</div>
+            <ul class="list">
+              <li>테스트/CI 중심 개발 (GitHub Actions)</li>
+              <li>데이터 모니터링 · 대시보드</li>
+              <li>보안/권한 고려한 설계</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <aside id="skills" class="card">
+        <h2 class="title" style="font-size:1.4rem">기술 스택</h2>
+        <ul class="list">
+          <li><strong>Backend:</strong> Java 17, Spring Boot, JPA, REST API, gRPC</li>
+          <li><strong>Systems:</strong> C++17/20, CMake, gtest, 고성능/멀티스레드</li>
+          <li><strong>AI/ML:</strong> Python, PyTorch, scikit-learn, ONNX Runtime, RAG</li>
+          <li><strong>Data:</strong> PostgreSQL, MariaDB, Redis, Kafka (기초)</li>
+          <li><strong>Ops:</strong> Docker/Compose, GitHub Actions, Grafana (기초)</li>
+          <li><strong>툴:</strong> VS Code, CLion, IntelliJ, Postman</li>
+        </ul>
+        <p class="muted" style="margin-top:8px">선호 언어: <span class="mono">Java · C++ · Python</span></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== Projects ===== -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="title" style="margin-bottom:12px">프로젝트</h2>
+      <p class="muted">각 카드에는 <strong>목록</strong>과 <strong>링크</strong>, <strong>이미지</strong>가 포함되어 있습니다.</p>
+      <div class="grid projects">
+        <!-- Project 1 -->
+        <article class="card project-card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop" alt="스마트팩토리 대시보드" />
+          </div>
+          <h3 class="title" style="font-size:1.15rem">예지보전 API (스마트팩토리)</h3>
+          <ul class="list">
+            <li>시계열 센서 데이터 ETL → 이상탐지/예측 → REST API</li>
+            <li>Java/Spring Boot + PostgreSQL, 배치 파이프라인</li>
+            <li>모델 서빙: ONNX Runtime, 헬스체크/메트릭 노출</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Java</span>
+            <span class="tag">Spring</span>
+            <span class="tag">Time Series</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn" href="https://github.com/yourname/predictive-maintenance" target="_blank" rel="noopener">Repository</a>
+            <a class="btn" href="#" aria-disabled="true">Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project-card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?q=80&w=1200&auto=format&fit=crop" alt="문서 검색 RAG" />
+          </div>
+          <h3 class="title" style="font-size:1.15rem">RAG 기반 문서 검색</h3>
+          <ul class="list">
+            <li>Faiss 인덱싱 + LLM으로 내부 문서 질의응답</li>
+            <li>권한별 접근 제어, 로그 마스킹/익명화</li>
+            <li>FastAPI + PyTorch, Docker로 배포</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">Python</span>
+            <span class="tag">RAG</span>
+            <span class="tag">FastAPI</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn" href="https://github.com/yourname/rag-search" target="_blank" rel="noopener">Repository</a>
+            <a class="btn" href="#" aria-disabled="true">Demo</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card project-card">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?q=80&w=1200&auto=format&fit=crop" alt="추천 시스템 그래프" />
+          </div>
+          <h3 class="title" style="font-size:1.15rem">추천 시스템 PoC</h3>
+          <ul class="list">
+            <li>사용자 로그 기반 Matrix Factorization + 랭킹 모델 하이브리드</li>
+            <li>피처 스토어 설계, 오프라인/온라인 일관성</li>
+            <li>gRPC 서빙, 캐시 최적화</li>
+          </ul>
+          <div class="project-meta">
+            <span class="tag">C++</span>
+            <span class="tag">gRPC</span>
+            <span class="tag">RecSys</span>
+          </div>
+          <div class="project-actions">
+            <a class="btn" href="https://github.com/yourname/recsys-poc" target="_blank" rel="noopener">Repository</a>
+            <a class="btn" href="#" aria-disabled="true">Demo</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Image Gallery (예시용) ===== -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <h2 class="title" style="margin-bottom:12px">이미지 모음</h2>
+      <p class="muted">프로젝트 스크린샷/데모 이미지를 넣어주세요.</p>
+      <div class="grid gallery">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=900&auto=format&fit=crop" alt="코드 에디터" />
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=900&auto=format&fit=crop" alt="대시보드" />
+        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=900&auto=format&fit=crop" alt="서버" />
+        <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=900&auto=format&fit=crop" alt="전자기기" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact / Links ===== -->
+  <section id="contact" class="section">
+    <div class="container grid" style="grid-template-columns:1fr; gap:18px">
+      <div class="card">
+        <h2 class="title" style="margin-bottom:12px">연락 & 링크</h2>
+        <ul class="list">
+          <li><strong>이메일:</strong> <a href="mailto:you@example.com">you@example.com</a></li>
+          <li><strong>GitHub:</strong> <a href="https://github.com/yourname" target="_blank" rel="noopener">github.com/yourname</a></li>
+          <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">linkedin.com/in/yourname</a></li>
+          <li><strong>블로그:</strong> <a href="https://blog.example.com" target="_blank" rel="noopener">blog.example.com</a></li>
+        </ul>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+          <a class="btn primary" href="#">이력서 다운로드</a>
+          <a class="btn" href="#about">상단으로</a>
+        </div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:repeat(2,1fr); gap:18px">
+        <div class="card"><div class="muted">기반 지역</div><div class="mono">Seoul · KST (UTC+9)</div></div>
+        <div class="card"><div class="muted">가용 형태</div><div class="mono">Intern · Full-time · Freelance</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; gap:12px; justify-content:space-between; align-items:center; flex-wrap:wrap">
+      <div>© 2025 Your Name</div>
+      <div style="display:flex; gap:10px">
+        <a class="chip" href="https://github.com/yourname" target="_blank" rel="noopener">GitHub</a>
+        <a class="chip" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="chip" href="#projects">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(force){
+      const panel = document.getElementById('menu-panel');
+      panel.classList.toggle('open', force ?? !panel.classList.contains('open'));
+    }
+  </script>
+</body>
+</html>
